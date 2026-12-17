@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import type { PayloadAction } from '@reduxjs/toolkit'
 import type { Mission } from '../types/mission'
 
 const initialState: Mission[] = [
@@ -23,7 +24,22 @@ const initialState: Mission[] = [
 const missionsSlice = createSlice({
   name: 'missions',
   initialState,
-  reducers: {},
+  reducers: {
+    startMission: (state, action: PayloadAction<number>) => {
+      const mission = state.find((mission) => mission.id === action.payload)
+      if (mission) {
+        mission.status = 'in_progress'
+      }
+    },
+    completeMission: (state, action: PayloadAction<number>) => {
+      const mission = state.find((mission) => mission.id === action.payload)
+      if (mission) {
+        mission.status = 'completed'
+      }
+    },
+  },
 })
+
+export const { startMission, completeMission } = missionsSlice.actions
 
 export default missionsSlice.reducer

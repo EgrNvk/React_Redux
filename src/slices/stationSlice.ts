@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import type { PayloadAction } from '@reduxjs/toolkit'
 import type { StationState } from '../types/station'
 
 const initialState: StationState = {
@@ -32,9 +33,15 @@ const stationSlice = createSlice({
       state.credits += 20
       state.food -= 10
     },
+    spendCredits: (state, action: PayloadAction<number>) => {
+      state.credits -= action.payload
+    },
+    addCredits: (state, action: PayloadAction<number>) => {
+      state.credits += action.payload
+    },
   },
 })
 
-export const { addOxygen, spendOxygen, addEnergy, spendEnergy, buyFood, sellFood } = stationSlice.actions
+export const { addOxygen, spendOxygen, addEnergy, spendEnergy, buyFood, sellFood, spendCredits, addCredits } = stationSlice.actions
 
 export default stationSlice.reducer
