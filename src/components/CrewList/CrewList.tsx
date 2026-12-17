@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { useAppSelector } from '../../hooks/redux'
+import { useAppDispatch, useAppSelector } from '../../hooks/redux'
+import { removeMember } from '../../slices/crewSlice'
 import AddCrewModal from '../AddCrew/AddCrew'
 import './CrewList.css'
 
 function CrewList() {
+  const dispatch = useAppDispatch()
   const crew = useAppSelector((state) => state.crew)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -16,6 +18,7 @@ function CrewList() {
           <p>{member.name}</p>
           <p>{member.profession}</p>
           <p>Здоров'я: {member.health}</p>
+          <button onClick={() => dispatch(removeMember(member.id))}>Звільнити</button>
         </div>
       ))}
       {isModalOpen && <AddCrewModal onClose={() => setIsModalOpen(false)} />}

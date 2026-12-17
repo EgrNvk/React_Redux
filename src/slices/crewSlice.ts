@@ -15,9 +15,12 @@ const crewSlice = createSlice({
     addMember: (state, action: PayloadAction<CrewMember>) => {
       state.push(action.payload)
     },
+    removeMember: (state, action: PayloadAction<number>) => {
+      return state.filter((member) => member.id !== action.payload)
+    },
   },
 })
 
-export const { addMember } = crewSlice.actions
+export const { addMember, removeMember } = crewSlice.actions
 
 export default crewSlice.reducer
