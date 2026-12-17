@@ -11,7 +11,30 @@ const initialState: StationState = {
 const stationSlice = createSlice({
   name: 'station',
   initialState,
-  reducers: {},
+  reducers: {
+    addOxygen: (state) => {
+      state.oxygen += 20
+    },
+    spendOxygen: (state) => {
+      state.oxygen -= 10
+    },
+    addEnergy: (state) => {
+      state.energy += 30
+    },
+    spendEnergy: (state) => {
+      state.energy -= 20
+    },
+    buyFood: (state) => {
+      state.credits -= 50
+      state.food += 30
+    },
+    sellFood: (state) => {
+      state.credits += 20
+      state.food -= 10
+    },
+  },
 })
+
+export const { addOxygen, spendOxygen, addEnergy, spendEnergy, buyFood, sellFood } = stationSlice.actions
 
 export default stationSlice.reducer

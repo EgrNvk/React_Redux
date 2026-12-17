@@ -1,16 +1,7 @@
-import { useAppSelector } from './hooks/redux'
+import ResourcePanel from './components/ResourcePanel'
 
 function App() {
-  const { oxygen, energy, food, credits } = useAppSelector((state) => state.station)
-
-  return (
-    <div>
-      <p>Кисень: {oxygen}</p>
-      <p>Енергія: {energy}</p>
-      <p>Їжа: {food}</p>
-      <p>Кредити: {credits}</p>
-    </div>
-  )
+  return <ResourcePanel />
 }
 
 export default App
