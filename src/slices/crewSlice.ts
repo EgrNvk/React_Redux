@@ -18,9 +18,21 @@ const crewSlice = createSlice({
     removeMember: (state, action: PayloadAction<number>) => {
       return state.filter((member) => member.id !== action.payload)
     },
+    healUp: (state, action: PayloadAction<number>) => {
+      const member = state.find((member) => member.id === action.payload)
+      if (member) {
+        member.health = Math.min(100, member.health + 10)
+      }
+    },
+    healDown: (state, action: PayloadAction<number>) => {
+      const member = state.find((member) => member.id === action.payload)
+      if (member) {
+        member.health = Math.max(0, member.health - 10)
+      }
+    },
   },
 })
 
-export const { addMember, removeMember } = crewSlice.actions
+export const { addMember, removeMember, healUp, healDown } = crewSlice.actions
 
 export default crewSlice.reducer

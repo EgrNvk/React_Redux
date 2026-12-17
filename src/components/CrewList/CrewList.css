@@ -1,6 +1,6 @@
 .crew-row {
   display: grid;
-  grid-template-columns: 140px 140px 140px 80px 130px;
+  grid-template-columns: 140px 140px 140px 70px 70px 130px;
   align-items: center;
   justify-content: center;
   gap: 12px;

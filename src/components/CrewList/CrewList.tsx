@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAppDispatch, useAppSelector } from '../../hooks/redux'
-import { removeMember } from '../../slices/crewSlice'
+import { removeMember, healUp, healDown } from '../../slices/crewSlice'
 import AddCrewModal from '../AddCrew/AddCrew'
 import './CrewList.css'
 
@@ -18,6 +18,8 @@ function CrewList() {
           <p>{member.name}</p>
           <p>{member.profession}</p>
           <p>Здоров'я: {member.health}</p>
+          <button onClick={() => dispatch(healUp(member.id))}>+10</button>
+          <button onClick={() => dispatch(healDown(member.id))}>−10</button>
           <button onClick={() => dispatch(removeMember(member.id))}>Звільнити</button>
         </div>
       ))}
