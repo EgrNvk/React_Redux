@@ -1,5 +1,5 @@
-import { useAppDispatch, useAppSelector } from '../hooks/redux'
-import { addOxygen, spendOxygen, addEnergy, spendEnergy, buyFood, sellFood } from '../slices/stationSlice'
+import { useAppDispatch, useAppSelector } from '../../hooks/redux'
+import { addOxygen, spendOxygen, addEnergy, spendEnergy, buyFood, sellFood } from '../../slices/stationSlice'
 import './ResourcePanel.css'
 
 function ResourcePanel() {

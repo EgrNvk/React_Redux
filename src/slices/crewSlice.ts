@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import type { PayloadAction } from '@reduxjs/toolkit'
 import type { CrewMember } from '../types/crew'
 
 const initialState: CrewMember[] = [
@@ -10,7 +11,13 @@ const initialState: CrewMember[] = [
 const crewSlice = createSlice({
   name: 'crew',
   initialState,
-  reducers: {},
+  reducers: {
+    addMember: (state, action: PayloadAction<CrewMember>) => {
+      state.push(action.payload)
+    },
+  },
 })
+
+export const { addMember } = crewSlice.actions
 
 export default crewSlice.reducer

@@ -1,4 +1,4 @@
-import ResourcePanel from './components/ResourcePanel'
+import ResourcePanel from './components/ResourcePanel/ResourcePanel'
 import CrewList from './components/CrewList'
 
 function App() {
