@@ -11,7 +11,7 @@ function CrewList() {
 
   return (
     <div className="panel">
-      <h2>Екіпаж</h2>
+      <h2>Екіпаж ({crew.length})</h2>
       <button onClick={() => setIsModalOpen(true)}>Додати члена екіпажу</button>
       {crew.map((member) => (
         <div className="crew-row" key={member.id}>
