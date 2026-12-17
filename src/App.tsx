@@ -1,5 +1,5 @@
 import ResourcePanel from './components/ResourcePanel/ResourcePanel'
-import CrewList from './components/CrewList'
+import CrewList from './components/CrewList/CrewList'
 
 function App() {
   return (

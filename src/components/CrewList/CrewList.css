@@ -1,0 +1,12 @@
+.crew-row {
+  display: grid;
+  grid-template-columns: 140px 140px 140px 80px 130px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.crew-row p {
+  text-align: left;
+}
