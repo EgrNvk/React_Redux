@@ -1,113 +1,63 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --text: #d3dcf5;
+  --text-h: #f1f5ff;
+  --bg: #1b2540;
+  --border: rgb(125 211 252 / 28%);
+  --accent: #38bdf8;
+  --panel-bg: rgb(38 52 88 / 72%);
+  --row-bg: rgb(56 189 248 / 7%);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  font: 18px/145% system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(4px 4px at 90px 120px, rgb(255 255 255 / 95%), transparent) 0 0 / 530px 530px,
+    radial-gradient(3.5px 3.5px at 380px 290px, rgb(186 230 253 / 95%), transparent) 0 0 / 610px 610px,
+    radial-gradient(3px 3px at 240px 410px, rgb(221 214 254 / 90%), transparent) 0 0 / 470px 470px,
+    radial-gradient(2.5px 2.5px at 200px 60px, rgb(255 255 255 / 90%), transparent) 0 0 / 310px 310px,
+    radial-gradient(2px 2px at 25px 35px, rgb(255 255 255 / 95%), transparent) 0 0 / 170px 170px,
+    radial-gradient(2px 2px at 140px 190px, rgb(186 230 253 / 85%), transparent) 0 0 / 230px 230px,
+    radial-gradient(1.5px 1.5px at 100px 70px, rgb(255 255 255 / 85%), transparent) 0 0 / 140px 140px,
+    radial-gradient(1.5px 1.5px at 55px 130px, rgb(221 214 254 / 80%), transparent) 0 0 / 190px 190px,
+    radial-gradient(1px 1px at 70px 20px, rgb(255 255 255 / 75%), transparent) 0 0 / 110px 110px,
+    radial-gradient(1px 1px at 15px 95px, rgb(255 255 255 / 65%), transparent) 0 0 / 130px 130px,
+    radial-gradient(1px 1px at 120px 140px, rgb(255 255 255 / 60%), transparent) 0 0 / 160px 160px,
+    radial-gradient(circle at 15% 10%, rgb(56 189 248 / 18%), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgb(168 85 247 / 20%), transparent 50%),
+    var(--bg);
+  background-attachment: fixed;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+#root {
+  min-height: 100svh;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
 h2 {
+  margin: 0 0 8px;
   font-size: 24px;
   line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-weight: 500;
+  color: var(--text-h);
+  text-shadow: 0 0 16px rgb(56 189 248 / 60%);
 }
+
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.panel,
+.dashboard {
+  background: var(--panel-bg);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
 .panel {
@@ -116,4 +66,87 @@ code {
   padding: 20px;
   margin: 20px auto;
   width: fit-content;
+}
+
+.panel.modal {
+  background: #263458;
+}
+
+.resource-row,
+.crew-row:not(.crew-header),
+.mission-row:not(.mission-header) {
+  background: var(--row-bg);
+  border-radius: 10px;
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.crew-header,
+.mission-header {
+  padding: 0 12px;
+  color: var(--accent);
+}
+
+button {
+  border: 1px solid rgb(56 189 248 / 45%);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgb(14 165 233 / 35%), rgb(99 102 241 / 35%));
+  color: var(--text-h);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    inset 0 -2px 4px rgb(0 0 0 / 25%),
+    0 4px 0 rgb(5 10 25 / 60%),
+    0 6px 10px rgb(0 0 0 / 35%);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    inset 0 -2px 4px rgb(0 0 0 / 25%),
+    0 5px 0 rgb(5 10 25 / 60%),
+    0 8px 16px rgb(56 189 248 / 35%);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 40%),
+    0 1px 0 rgb(5 10 25 / 60%),
+    0 2px 4px rgb(0 0 0 / 30%);
+}
+
+.resource-actions button:last-child,
+.crew-actions button:nth-child(2) {
+  border-color: rgb(251 146 60 / 50%);
+  background: linear-gradient(135deg, rgb(249 115 22 / 30%), rgb(234 88 12 / 20%));
+}
+
+.crew-actions button:last-child {
+  border-color: rgb(248 113 113 / 50%);
+  background: linear-gradient(135deg, rgb(239 68 68 / 35%), rgb(190 18 60 / 25%));
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 5%);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--accent);
+}
+
+.modal-buttons button {
+  padding: 10px;
 }
