@@ -7,7 +7,8 @@ function ResourcePanel() {
   const { oxygen, energy, food, credits } = useAppSelector((state) => state.station)
 
   return (
-    <div>
+    <div className="panel">
+      <h2>Ресурси</h2>
       <div className="resource-row">
         <p>Кисень: {oxygen}</p>
         <button onClick={() => dispatch(addOxygen())}>Поповнити кисень (+20)</button>

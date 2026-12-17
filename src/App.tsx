@@ -1,7 +1,13 @@
 import ResourcePanel from './components/ResourcePanel'
+import CrewList from './components/CrewList'
 
 function App() {
-  return <ResourcePanel />
+  return (
+    <>
+      <ResourcePanel />
+      <CrewList />
+    </>
+  )
 }
 
 export default App
