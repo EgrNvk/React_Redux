@@ -1,0 +1,41 @@
+.dashboard {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.dashboard-section {
+  padding: 21px 20px;
+}
+
+.dashboard-section:first-child {
+  padding-top: 20px;
+}
+
+.dashboard-row {
+  display: grid;
+  gap: 12px;
+  height: 40px;
+  margin-bottom: 12px;
+}
+
+.resource-actions {
+  grid-template-columns: 210px 210px;
+}
+
+.crew-actions {
+  grid-template-columns: 120px 120px 168px;
+}
+
+.mission-actions {
+  height: 84px;
+  align-content: center;
+  grid-auto-rows: 40px;
+}
+
+.dashboard-error {
+  color: crimson;
+}

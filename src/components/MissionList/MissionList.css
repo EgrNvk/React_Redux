@@ -1,9 +1,10 @@
 .mission-row {
   display: grid;
-  grid-template-columns: 180px 230px 100px 110px 110px 120px;
+  grid-template-columns: 160px 222px 90px 100px 122px;
   align-items: center;
   justify-content: center;
   gap: 12px;
+  height: 84px;
   margin-bottom: 12px;
 }
 
@@ -12,10 +13,8 @@
 }
 
 .mission-header {
+  height: 40px;
   font-weight: 600;
   border-bottom: 1px solid var(--border);
-}
-
-.mission-error {
-  color: crimson;
+  box-sizing: border-box;
 }

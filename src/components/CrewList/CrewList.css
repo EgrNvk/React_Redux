@@ -1,12 +1,19 @@
 .crew-row {
   display: grid;
-  grid-template-columns: 140px 140px 140px 70px 70px 130px;
+  grid-template-columns: 250px 250px 240px;
   align-items: center;
   justify-content: center;
   gap: 12px;
+  height: 40px;
   margin-bottom: 12px;
 }
 
 .crew-row p {
   text-align: left;
+}
+
+.crew-header {
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
 }
